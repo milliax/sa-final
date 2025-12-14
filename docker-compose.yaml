@@ -1,0 +1,25 @@
+services:
+  pages:
+    build: .
+    container_name: pages-service
+    ports:
+      - "80:80"
+      - "443:443/tcp"
+      - "443:443/udp"
+    volumes:
+      - page-data:/data
+      - /root:/root:ro
+    environment:
+      - DOMAIN=pages.111704011.cs.nycu
+      - USERS_FILE=/root/users.txt
+    restart: unless-stopped
+    networks:
+      - page-network
+
+volumes:
+  page-data:
+    driver: local
+
+networks:
+  page-network:
+    driver: bridge
